@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mera Fundraiser - Priyanshu Patel</title>
+<style>
+  /* Reset */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    align-items: center;
+  }
+  .fundraiser-container {
+    background: #fff;
+    max-width: 500px;
+    width: 100%;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+  }
+  h1 {
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: #222;
+    text-align: center;
+  }
+  .story {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #444;
+    margin-bottom: 25px;
+    white-space: pre-wrap;
+  }
+  .goal-info {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: #333;
+    text-align: center;
+  }
+  .progress-bar-container {
+    background: #e4e6eb;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 20px;
+    margin-bottom: 30px;
+  }
+  .progress-bar {
+    background: #28a745;
+    height: 100%;
+    width: 0%;
+    transition: width 0.6s ease;
+  }
+  .donate-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+  input[type=number] {
+    padding: 12px 15px;
+    font-size: 1rem;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+  input[type=number]:focus {
+    border-color: #28a745;
+  }
+  button.donate-btn {
+    background-color: #28a745;
+    color: white;
+    font-weight: 600;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease;
+  }
+  button.donate-btn:hover {
+    background-color: #218838;
+  }
+  .qr-code {
+    display: block;
+    margin: 0 auto 25px auto;
+    max-width: 200px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  }
+  .footer {
+    text-align: center;
+    color: #888;
+    font-size: 0.9rem;
+  }
+  .heart {
+    color: #e63946;
+    font-weight: bold;
+  }
+  @media(max-width: 520px){
+    .fundraiser-container {
+      padding: 25px 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="fundraiser-container">
+  <h1>Support Sagar Jaiswal</h1>
+
+  <p class="story">
+Hello, my name is Sagar Jaiswal.
+I have recently taken admission in B.Sc. at BHU (Banaras Hindu University). As part of my course and self-learning, I need a laptop for assignments, research, and online classes.
+
+Unfortunately, I cannot afford a laptop right now because my family is unable to provide financial support for it. Having a laptop is essential for me to stay up-to-date with my studies, practice skills, and prepare for future competitive exams.
+
+I am starting this fundraiser to arrange the funds required to purchase a reliable laptop for my education. Even a small contribution from you will make a big difference and bring me closer to continuing my learning without obstacles.
+
+Planned use of funds:
+
+Purchase of a mid-range laptop suitable for studies and online learning
+
+Basic accessories (bag, mouse, software if needed)
+  </p>
+
+  <div class="goal-info">
+    Goal: ₹70,000<br />
+    Remaining: ₹<span id="remainingAmount">70000</span>
+  </div>
+
+  <div class="progress-bar-container" aria-label="Fundraising progress bar">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="donate-section">
+    <input type="number" id="donationInput" placeholder="Enter amount to donate" min="1" max="70000" />
+    <button class="donate-btn" onclick="donate()">Donate Now</button>
+  </div>
+
+  <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=priiyaansshuu@oksbi&pn=Sagar%20Jaiswal&cu=INR" alt="UPI QR Code" />
+
+  <div class="footer">
+    Created by <strong>Priyanshu Patel</strong> with <span class="heart">♥️</span>
+  </div>
+</div>
+
+<script>
+  const totalGoal = 70000;
+  let remaining = totalGoal;
+
+  const remainingElem = document.getElementById('remainingAmount');
+  const progressBar = document.getElementById('progressBar');
+  const donationInput = document.getElementById('donationInput');
+
+  function updateProgress() {
+    remainingElem.textContent = remaining;
+    const progressPercent = ((totalGoal - remaining) / totalGoal) * 100;
+    progressBar.style.width = progressPercent + '%';
+  }
+
+  function donate() {
+    const val = Number(donationInput.value);
+    if (!val || val <= 0) {
+      alert('Please enter a valid donation amount.');
+      return;
+    }
+    if (val > remaining) {
+      alert('Donation exceeds remaining amount.');
+      return;
+    }
+    remaining -= val;
+    updateProgress();
+    alert(`Thank you for donating ₹${val}!`);
+    donationInput.value = '';
+  }
+
+  updateProgress();
+</script>
+
+</body>
+</html>
